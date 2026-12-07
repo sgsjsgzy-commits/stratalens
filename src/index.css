@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #07080A;
+  --panel-glass: rgba(14, 16, 21, 0.78);
+  --panel-glass-strong: rgba(12, 14, 19, 0.88);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-border-hover: rgba(255, 255, 255, 0.16);
+  --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --text-primary: #ECEFF4;
+  --text-secondary: #B8C0CC;
+  --text-micro: #8A91A0;
+  --accent-solar: #F59E0B;
+  --accent-laser: #38BDF8;
+  --accent-signal: #10B981;
+  --accent-alert: #F43F5E;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #07080A;
+    color: #ECEFF4;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Canvas Void & Radial Optical Vignette */
+.canvas-void {
+  background-color: #07080A;
+  background-image: radial-gradient(
+    circle at 50% 48%,
+    rgba(20, 25, 35, 0.34) 0%,
+    rgba(9, 11, 15, 0.86) 64%,
+    #07080A 100%
+  );
+}
+
+.optical-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 52%,
+    rgba(7, 8, 10, 0.42) 82%,
+    rgba(7, 8, 10, 0.84) 100%
+  );
+}
+
+/* Floating Glass HUD Panels */
+.hud-panel {
+  background: rgba(14, 16, 21, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 42px -14px rgba(0, 0, 0, 0.78);
+  border-radius: 4px;
+}
+
+.hud-panel-dense {
+  background: rgba(12, 14, 18, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 20px 48px -12px rgba(0, 0, 0, 0.85);
+  border-radius: 4px;
+}
+
+.hud-subsurface {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  border-radius: 3px;
+}
+
+/* Precision Typography Utilities */
+.heading-optical {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.micro-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8A91A0;
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-telemetry {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 1px Precision Optical Corner Reticles (+ Crosshairs) */
+.optical-reticle {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+}
+
+.optical-reticle::before,
+.optical-reticle::after {
+  content: '';
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.optical-reticle::before {
+  top: 5px;
+  left: 0;
+  width: 11px;
+  height: 1px;
+}
+
+.optical-reticle::after {
+  top: 0;
+  left: 5px;
+  width: 1px;
+  height: 11px;
+}
+
+/* Machined Optical Instrument Range Sliders (Zero default browser styling) */
+input[type='range'],
+.instrument-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  --slider-accent: #38BDF8;
+  --slider-pct: 45%;
+}
+
+input[type='range']:focus,
+.instrument-slider:focus {
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-runnable-track,
+.instrument-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--slider-accent) 0%,
+    var(--slider-accent) var(--slider-pct),
+    rgba(255, 255, 255, 0.09) var(--slider-pct),
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+input[type='range']::-webkit-slider-thumb,
+.instrument-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 2px;
+  background-color: #ECEFF4;
+  background-image: linear-gradient(
+    90deg,
+    transparent 4px,
+    rgba(7, 8, 10, 0.72) 4px,
+    rgba(7, 8, 10, 0.72) 5px,
+    transparent 5px
+  );
+  border: 1px solid rgba(7, 8, 10, 0.92);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+  transition:
+    transform 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+input[type='range']:hover::-webkit-slider-thumb,
+.instrument-slider:hover::-webkit-slider-thumb {
+  background-color: #FFFFFF;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.9),
+    0 0 0 1px var(--slider-accent);
+}
+
+input[type='range']:active::-webkit-slider-thumb,
+.instrument-slider:active::-webkit-slider-thumb {
+  transform: scaleY(1.06);
+  box-shadow:
+    0 0 10px rgba(56, 189, 248, 0.35),
+    0 0 0 1px var(--slider-accent);
+}
+
+input[type='range']::-moz-range-track,
+.instrument-slider::-moz-range-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--slider-accent) 0%,
+    var(--slider-accent) var(--slider-pct),
+    rgba(255, 255, 255, 0.09) var(--slider-pct),
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+input[type='range']::-moz-range-thumb,
+.instrument-slider::-moz-range-thumb {
+  width: 11px;
+  height: 16px;
+  border-radius: 2px;
+  background-color: #ECEFF4;
+  border: 1px solid rgba(7, 8, 10, 0.92);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+  transition:
+    transform 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+input[type='range']:disabled,
+.instrument-slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Machined HUD Buttons */
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  color: #D8DEE9;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.hud-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.hud-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Slim Optical Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(7, 8, 10, 0.45);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}

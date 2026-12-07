@@ -1,0 +1,18 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Vercel & environment
+.vercel/
+.env
+.env.*
+*.local
+
+# OS & logs
+.DS_Store
+*.log
+
+# Explicitly track bundled offline specimen PNGs
+!public/specimens/
+!public/specimens/*.png
