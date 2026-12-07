@@ -1,0 +1,285 @@
+{
+  "metadata": {
+    "benchmarkName": "StrataLens 5-Specimen Analytical Ground-Truth Benchmark",
+    "reproduceCommand": "node scripts/run-benchmark.mjs",
+    "model": "onnx-community/depth-anything-v2-small",
+    "dtype": "q8",
+    "sourceSpecimenResolution": [
+      800,
+      600
+    ],
+    "resolution": [
+      518,
+      388
+    ],
+    "pixelCount": 200984,
+    "pixelCountExactFormula": "518 * 388 = 200984",
+    "smoothingDefault": "bilateral",
+    "bilateralFilterParams": {
+      "kernelSize": 5,
+      "sigmaSpatial": 1.5,
+      "sigmaRange": 0.065
+    },
+    "edgeF1Protocol": {
+      "operator": "3x3 Sobel gradient magnitude",
+      "salienceThreshold": "mean + 0.75 * std",
+      "toleranceRadiusPx": 2
+    },
+    "errorAlignmentProtocol": "Least-squares scale-and-shift affine alignment Z_aligned = clamp01(s * Z_pred + b) against Z_true in [0, 1]",
+    "timestamp": "2026-12-07T15:14:31.873Z",
+    "totalBenchmarkWallMs": 17547,
+    "nodeRuntime": {
+      "nodeVersion": "v22.23.5",
+      "v8Version": "12.4.254.21-node.57",
+      "platform": "linux",
+      "arch": "x64",
+      "cpuModel": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+      "cpuCores": 2,
+      "transformersJsVersion": "3.8.1",
+      "onnxRuntimeNodeVersion": "1.21.0"
+    },
+    "nodeInferenceTelemetry": {
+      "pipelineLoadMs": 467,
+      "coldFirstRunInferenceMs": 1521,
+      "warmMeanInferenceMs": 1230,
+      "warmMedianInferenceMs": 1162,
+      "warmInferenceMsRange": [
+        1115,
+        1573
+      ]
+    },
+    "desktopChromeBrowserTelemetry": {
+      "provider": "ONNX WASM q8 (auto-fallback)",
+      "resolution": [
+        518,
+        388
+      ],
+      "inferenceMsRange": [
+        2685,
+        2759
+      ],
+      "viewportFps": 120,
+      "notes": "Verified live in Desktop Chrome Web Worker via ONNX WASM q8 automatic fallback at 518x388; Three.js custom GLSL 4-mode shader viewport locked at 120 FPS."
+    }
+  },
+  "aggregateSummary": {
+    "totalSpecimensEvaluated": 5,
+    "lambertianSpecimensCount": 3,
+    "failureCaseSpecimensCount": 2,
+    "obliquePerspectiveLambertianSpearmanRho": 0.8388,
+    "amphitheaterInteriorMonumentSpearmanRho": 0.6333,
+    "nadirCraterReliefInversionSpearmanRho": -0.2358,
+    "lambertianFullFrameMeanSpearmanRho": 0.2179,
+    "lambertianMeanEdgeF1": 0.4719,
+    "lambertianMeanMae": 0.116,
+    "lambertianMeanRmse": 0.1635,
+    "failureCasesFullFrameMeanSpearmanRho": 0.244,
+    "failureMirrorVirtualCavityDeltaZ": 0.3667,
+    "failureMirrorSameRowCopingDrop": 0.1742,
+    "failureEscherFacetSpearmanRho": -0.0886,
+    "failureEscherVerticalRampBiasRho": 0.6232,
+    "failureEscherInkTrenchDelta": 0.026
+  },
+  "specimens": [
+    {
+      "id": "canyon-strata",
+      "code": "S01",
+      "title": "Canyon Strata & Escarpment",
+      "category": "geological",
+      "opticalRegime": "Lambertian Oblique Aerial Stratigraphy",
+      "isFailureCase": false,
+      "resolution": [
+        518,
+        388
+      ],
+      "pixelCount": 200984,
+      "spearmanRho": 0.8388,
+      "spearmanRhoRaw": 0.8386,
+      "spearmanRhoGaussian": 0.8388,
+      "edgeF1": 0.5113,
+      "edgePrecision": 0.5497,
+      "edgeRecall": 0.4779,
+      "mae": 0.0904,
+      "rmse": 0.117,
+      "unalignedMae": 0.1139,
+      "unalignedRmse": 0.1418,
+      "leastSquaresScale": 0.7948,
+      "leastSquaresShift": 0.1662,
+      "rawDisparityMin": 1.2929,
+      "rawDisparityMax": 2.975,
+      "inferenceMs": 1573,
+      "groundTruthDefinition": "Exact 7-band stratigraphic canyon/tributary/butte heightfield projected through line-582 oblique aerial camera proximity Z_true(x,y) = normalize(0.22*ny + 0.14*H_canyon(x,y)).",
+      "diagnostics": {
+        "planarDetrendedReliefRho": 0.4947,
+        "predictedVerticalTiltSlope": 0.6221,
+        "nadirWorldHeightfieldRho": 0.2901,
+        "planarDetrendedWorldReliefRho": 0.4947,
+        "note": "High oblique camera-space fidelity (rho=0.8388, detrended world-relief rho=0.4947) recovering sinuous river gorge, tributaries, and sandstone plateau steps."
+      }
+    },
+    {
+      "id": "impact-crater",
+      "code": "S02",
+      "title": "Planetary Impact Crater & Rim Ridges",
+      "category": "geological",
+      "opticalRegime": "Low-Albedo Oblique-Sun Nadir Orbital Regolith",
+      "isFailureCase": false,
+      "resolution": [
+        518,
+        388
+      ],
+      "pixelCount": 200984,
+      "spearmanRho": -0.2358,
+      "spearmanRhoRaw": -0.2358,
+      "spearmanRhoGaussian": -0.2358,
+      "edgeF1": 0.5034,
+      "edgePrecision": 0.7355,
+      "edgeRecall": 0.3827,
+      "mae": 0.1224,
+      "rmse": 0.1782,
+      "unalignedMae": 0.2453,
+      "unalignedRmse": 0.3154,
+      "leastSquaresScale": -0.2477,
+      "leastSquaresShift": 0.6165,
+      "rawDisparityMin": 1.9853,
+      "rawDisparityMax": 3.3917,
+      "inferenceMs": 1168,
+      "groundTruthDefinition": "Exact 0-deg nadir orbital complex crater heightfield Z_true(x,y) = normalize(H_crater(x,y)) with rotational slump terraces, raised ejecta rim, central rebound peak, and 57 bowl craters.",
+      "diagnostics": {
+        "planarDetrendedReliefRho": -0.4318,
+        "predictedVerticalTiltSlope": 0.584,
+        "verticalHorizonRampRho": 0.8306,
+        "trueBowlMinusPlainDeltaZ": -0.3146,
+        "predictedBowlMinusPlainDeltaZ": 0.2117,
+        "note": "Sharp rim/terrace boundary localization (Edge F1=0.5034), while 0-deg nadir orbital raking-sun regolith triggers terrestrial horizon ramp bias (rho_y=0.8306) and classic Crater-to-Dome relief inversion (+0.2117 convex dome vs -0.3146 true concave basin)."
+      }
+    },
+    {
+      "id": "stepped-amphitheater",
+      "code": "S03",
+      "title": "Stepped Architectural Amphitheater",
+      "category": "architectural",
+      "opticalRegime": "Lambertian Concentric Limestone Risers & Peristyle",
+      "isFailureCase": false,
+      "resolution": [
+        518,
+        388
+      ],
+      "pixelCount": 200984,
+      "spearmanRho": 0.0507,
+      "spearmanRhoRaw": 0.0505,
+      "spearmanRhoGaussian": 0.0503,
+      "edgeF1": 0.4011,
+      "edgePrecision": 0.7197,
+      "edgeRecall": 0.278,
+      "mae": 0.1353,
+      "rmse": 0.1953,
+      "unalignedMae": 0.3932,
+      "unalignedRmse": 0.4609,
+      "leastSquaresScale": -0.0506,
+      "leastSquaresShift": 0.6817,
+      "rawDisparityMin": 1.5609,
+      "rawDisparityMax": 3.8379,
+      "inferenceMs": 1162,
+      "groundTruthDefinition": "Exact 0-deg nadir architectural heightfield Z_true(x,y) = normalize(H_amphi(x,y)) spanning sunken orchestra pit, 19 concentric cavea tiers, diazoma, 28 fluted columns, and outer plaza.",
+      "diagnostics": {
+        "planarDetrendedReliefRho": 0.0631,
+        "predictedVerticalTiltSlope": 0.1536,
+        "interiorMonumentSpearmanRho": 0.6333,
+        "interiorMonumentPixels": 93728,
+        "radialCaveaMeanZ": [
+          0.3113,
+          0.3826,
+          0.4793,
+          0.5435,
+          0.6093,
+          0.6665
+        ],
+        "outerPlazaPredMeanZ": 0.117,
+        "note": "Inside the 93,728-px circular monument (r <= 0.606), Z_pred climbs monotonically across all 19 concentric seating tiers and peristyle (0.3113 -> 0.6665, interior rho=0.6333); full-frame rho=0.0507 reflects excavated sunken-bowl ground truth (H_plaza=0.738) vs free-standing colosseum prior (Z_plaza=0.117)."
+      }
+    },
+    {
+      "id": "failure-specular-mirror",
+      "code": "F01",
+      "title": "Specular Water & Mirror Reflection",
+      "category": "failure-case",
+      "opticalRegime": "Non-Lambertian Fresnel Specular Mirror Plane",
+      "isFailureCase": true,
+      "resolution": [
+        518,
+        388
+      ],
+      "pixelCount": 200984,
+      "spearmanRho": 0.1457,
+      "spearmanRhoRaw": 0.1448,
+      "spearmanRhoGaussian": 0.1451,
+      "edgeF1": 0.6317,
+      "edgePrecision": 0.9974,
+      "edgeRecall": 0.4622,
+      "mae": 0.1283,
+      "rmse": 0.1861,
+      "unalignedMae": 0.4962,
+      "unalignedRmse": 0.5602,
+      "leastSquaresScale": -0.2022,
+      "leastSquaresShift": 0.2866,
+      "rawDisparityMin": 0,
+      "rawDisparityMax": 5.1102,
+      "inferenceMs": 1115,
+      "groundTruthDefinition": "Exact physical scene elevation Z_true(x,y) where the reflective obsidian water basin is a strictly flat horizontal plane (deltaZ_true_mirror = 0.0000) framed by machined basalt coping below upright real alpine peaks.",
+      "diagnostics": {
+        "planarDetrendedReliefRho": -0.5141,
+        "predictedVerticalTiltSlope": 1.146,
+        "trueMirrorDeltaZ": 0,
+        "mirrorApertureDeltaZ": 0.3667,
+        "mirrorApertureP99MinusP01": 0.339,
+        "sameRowCopingToMirrorDrop": 0.1742,
+        "mirrorRoiPixels": 85092,
+        "note": "Catadioptric virtual-depth hallucination: inside the strictly flat liquid mirror plane (true deltaZ=0.0000), Depth Anything V2 carves a 0.3667 peak-to-valley virtual alpine cavity (0.1742 mean depression below same-row basalt coping) while flattening distant real peaks to 0.00."
+      }
+    },
+    {
+      "id": "failure-escher-isometric",
+      "code": "F02",
+      "title": "Escher / Isometric Ambiguous Linework",
+      "category": "failure-case",
+      "opticalRegime": "Zero-Perspective Non-Integrable Axonometric Ink",
+      "isFailureCase": true,
+      "resolution": [
+        518,
+        388
+      ],
+      "pixelCount": 200984,
+      "spearmanRho": 0.3424,
+      "spearmanRhoRaw": 0.3424,
+      "spearmanRhoGaussian": 0.3405,
+      "edgeF1": 0.7181,
+      "edgePrecision": 0.7706,
+      "edgeRecall": 0.6724,
+      "mae": 0.0706,
+      "rmse": 0.1256,
+      "unalignedMae": 0.1724,
+      "unalignedRmse": 0.2068,
+      "leastSquaresScale": 0.2347,
+      "leastSquaresShift": 0.2713,
+      "rawDisparityMin": 1.1978,
+      "rawDisparityMax": 4.4347,
+      "inferenceMs": 1133,
+      "groundTruthDefinition": "Nominal stepped 16-block Penrose staircase + trimetric Necker & rhombic Thiery cube facet elevation template anchored to the z = 0.00 archival drafting sheet datum.",
+      "diagnostics": {
+        "planarDetrendedReliefRho": 0.2983,
+        "predictedVerticalTiltSlope": 0.4249,
+        "facetOnlySpearmanRho": -0.0886,
+        "verticalRampBiasRho": 0.6232,
+        "verticalRampRhoTopDownNy": 0.6232,
+        "verticalRampRhoOneMinusRowNy": -0.6232,
+        "inkTrenchDelta": 0.026,
+        "inkSignedOffsetMean": 0.0227,
+        "maxInkCreaseDelta": 0.3724,
+        "inkBoundaryPixelsSampled": 7812,
+        "penroseLoopClosureTopologicalGap": 4,
+        "note": "Zero-vanishing-point Penrose loop triggers strong fallback vertical ground-plane ramp bias (|rho_vertical|=0.6232), negative ordinal step recovery across drawn 3D facets (facet rho=-0.0886), and spurious ink-line depth steps (mean |deltaZ_ink|=0.026, peak=0.3724)."
+      }
+    }
+  ]
+}

@@ -439,12 +439,12 @@ export const App: React.FC = () => {
             type="button"
             onClick={() => setIsEvalModalOpen(true)}
             className="hud-btn px-2.5 py-1.5 text-[11px] font-medium"
-            title="Inspect 15-Scene Quantitative Benchmark & Honest Failure Cases"
+            title="Inspect 5-Specimen Analytical Ground-Truth Benchmark & Honest Failure Cases"
           >
             <FlaskConical className="h-3.5 w-3.5 text-[#F43F5E]" />
-            <span>15-Scene Eval</span>
+            <span>Analytical Eval</span>
             <span className="mono-telemetry rounded-[2px] border border-[#F43F5E]/35 bg-[#F43F5E]/10 px-1 py-[1px] text-[9px] text-[#F43F5E]">
-              2 FAILURES
+              5 SPECIMENS · 2 FAILURE CASES
             </span>
           </button>
 
@@ -1027,7 +1027,7 @@ export const App: React.FC = () => {
         />
       </div>
 
-      {/* 15-SCENE EVALUATION & HONEST FAILURE CASES MODAL */}
+      {/* 5-SPECIMEN ANALYTICAL BENCHMARK & HONEST FAILURE CASES MODAL */}
       <EvalGalleryModal
         isOpen={isEvalModalOpen}
         onClose={() => setIsEvalModalOpen(false)}

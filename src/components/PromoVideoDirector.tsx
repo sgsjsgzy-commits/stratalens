@@ -88,14 +88,14 @@ const ACTS: ReadonlyArray<ActDefinition> = [
   {
     index: 4,
     code: '04',
-    shortTitle: '15-SCENE BENCHMARK',
+    shortTitle: '5-SPECIMEN BENCHMARK',
     startSec: 46,
     endSec: 62,
     accentHex: '#F43F5E',
     headline:
-      '15-Scene Evaluation & Honest Failure Case: Specular Mirror Virtual Depth.',
+      '5-Specimen Analytical Benchmark & Honest Failure Case: Specular Mirror Cavity.',
     subcaption:
-      'ACT IV · WHY MONOCULAR DEPTH HALLUCINATES VIRTUAL CAVITIES BEHIND REFLECTIVE SURFACES',
+      'ACT IV · REAL Z_true(x,y) METROLOGY (518x388 · 200,984 PX) · MIRROR VIRTUAL CAVITY ΔZ = 0.3667',
   },
   {
     index: 5,
@@ -117,50 +117,49 @@ const BENCHMARK_SUMMARY_ROWS: ReadonlyArray<{
   regime: string;
   rho: string;
   edgeF1: string;
+  mae: string;
   isFailure?: boolean;
 }> = [
   {
-    id: '01',
+    id: 'S01',
     scene: 'Canyon Strata & Escarpment',
-    regime: 'Geomorphology · Raking',
-    rho: '0.94',
-    edgeF1: '0.89',
+    regime: 'Oblique Aerial Strata',
+    rho: '0.8388',
+    edgeF1: '0.5113',
+    mae: '0.0904',
   },
   {
-    id: '02',
+    id: 'S02',
     scene: 'Planetary Impact Crater',
-    regime: 'Planetary · Oblique Sun',
-    rho: '0.92',
-    edgeF1: '0.87',
+    regime: '0° Nadir Rim (Inversion)',
+    rho: '-0.2358',
+    edgeF1: '0.5034',
+    mae: '0.1224',
   },
   {
-    id: '05',
-    scene: 'Stepped Stone Amphitheater',
-    regime: 'Heritage Architecture',
-    rho: '0.95',
-    edgeF1: '0.91',
+    id: 'S03',
+    scene: 'Stepped Amphitheater',
+    regime: 'Cavea (ρ_int = 0.6333)',
+    rho: '0.0507',
+    edgeF1: '0.4011',
+    mae: '0.1353',
   },
   {
-    id: '09',
-    scene: 'Machined Aluminum Block',
-    regime: 'Industrial Metrology',
-    rho: '0.88',
-    edgeF1: '0.86',
-  },
-  {
-    id: '12',
-    scene: 'Specular Mirror Basin [FAIL #1]',
-    regime: 'Non-Lambertian Fresnel',
-    rho: '0.18',
-    edgeF1: '0.41',
+    id: 'F01',
+    scene: 'Specular Mirror [FAIL #1]',
+    regime: 'Fresnel (ΔZ_virt 0.3667)',
+    rho: '0.1457',
+    edgeF1: '0.6317',
+    mae: '0.1283',
     isFailure: true,
   },
   {
-    id: '13',
-    scene: 'Escher Isometric Ink [FAIL #2]',
-    regime: 'Zero-Perspective Line',
-    rho: '0.21',
-    edgeF1: '0.38',
+    id: 'F02',
+    scene: 'Escher Isometric [FAIL #2]',
+    regime: 'Axonometric (ρ_f -0.0886)',
+    rho: '0.3424',
+    edgeF1: '0.7181',
+    mae: '0.0706',
     isFailure: true,
   },
 ];
@@ -1563,7 +1562,7 @@ export const PromoVideoDirector: React.FC<PromoVideoDirectorProps> = ({
               }
             }
           } else if (act.index === 4) {
-            // ACT IV (46s - 62s): Split-Screen Right Card — 15-Scene Benchmark + Live Failure Analysis
+            // ACT IV (46s - 62s): Split-Screen Right Card — 5-Specimen Analytical Benchmark + Live Failure Analysis
             const cardX = 1084;
             const cardY = stageY + 18;
             const cardW = MASTER_W - cardX - 52; // 784px
@@ -1579,19 +1578,19 @@ export const PromoVideoDirector: React.FC<PromoVideoDirectorProps> = ({
               'rgba(12, 14, 19, 0.94)'
             );
 
-            // Section 1 Header: 15-Image Quantitative Benchmark
+            // Section 1 Header: 5-Specimen Reproducible Analytical Ground-Truth Benchmark
             masterCtx.font = '600 11px "JetBrains Mono", monospace';
             masterCtx.fillStyle = '#38BDF8';
             masterCtx.fillText(
-              'EVALUATION METHODOLOGY · 15-SCENE QUANTITATIVE BENCHMARK',
+              'ANALYTICAL GROUND-TRUTH BENCHMARK · 5 SPECIMENS AT 518x388 (200,984 PX)',
               cardX + 26,
               cardY + 28
             );
 
-            masterCtx.font = '600 21px "Space Grotesk", sans-serif';
+            masterCtx.font = '600 20px "Space Grotesk", sans-serif';
             masterCtx.fillStyle = '#ECEFF4';
             masterCtx.fillText(
-              'Lambertian Accuracy vs. Non-Lambertian Optical Failure',
+              'Exact Z_true(x,y) Heightfield Fidelity vs. Non-Lambertian Failure',
               cardX + 26,
               cardY + 56
             );
@@ -1599,21 +1598,21 @@ export const PromoVideoDirector: React.FC<PromoVideoDirectorProps> = ({
             // 3 Summary Metric Boxes
             const metricBoxes = [
               {
-                label: 'LAMBERTIAN SCENES (11/15)',
-                value: 'ρ = 0.91 · F1 = 0.86',
-                sub: 'Geomorphology, Planetary, Heritage',
+                label: 'OBLIQUE & CAVEA (S01 / S03)',
+                value: 'ρ = 0.8388 / 0.6333',
+                sub: 'S02 0° Nadir Crater: ρ = -0.2358',
                 accent: '#10B981',
               },
               {
-                label: 'OPTICAL STRESS (4/15)',
-                value: 'ρ = 0.34 (FAIL REGIME)',
-                sub: 'Mirrors, Isometric Ink, Glass',
+                label: 'FAILURE MODES (F01 / F02)',
+                value: 'ΔZ = 0.3667 · ρ_f = -0.0886',
+                sub: 'Mirror Cavity & Y-Ramp (0.6232)',
                 accent: '#F43F5E',
               },
               {
-                label: `LIVE ${realProvider.toUpperCase()} LATENCY`,
-                value: `${realMs} ms (${realDtype.toUpperCase()})`,
-                sub: `Tensor ${realTensorW}x${realTensorH} · 0 API Keys`,
+                label: `CHROME & LIVE ${realProvider.toUpperCase()}`,
+                value: `${realMs}ms (${realDtype.toUpperCase()}) · 120 FPS`,
+                sub: 'Chrome WASM q8: 2685–2759ms',
                 accent: '#38BDF8',
               },
             ];
@@ -1636,7 +1635,7 @@ export const PromoVideoDirector: React.FC<PromoVideoDirectorProps> = ({
               masterCtx.fillStyle = '#8A91A0';
               masterCtx.fillText(box.label, bx + 12, by + 19);
 
-              masterCtx.font = '600 15px "JetBrains Mono", monospace';
+              masterCtx.font = '600 13.5px "JetBrains Mono", monospace';
               masterCtx.fillStyle = box.accent;
               masterCtx.fillText(box.value, bx + 12, by + 43);
 
@@ -1645,51 +1644,59 @@ export const PromoVideoDirector: React.FC<PromoVideoDirectorProps> = ({
               masterCtx.fillText(box.sub, bx + 12, by + 63);
             });
 
-            // Representative Benchmark Table
+            // 5-Specimen Reproducible Analytical Ground-Truth Table
             const tblX = cardX + 26;
             const tblY = cardY + 174;
             const tblW = cardW - 52;
             masterCtx.font = '600 10px "JetBrains Mono", monospace';
             masterCtx.fillStyle = '#8A91A0';
-            masterCtx.fillText('#   SCENE SPECIMEN', tblX + 10, tblY + 12);
-            masterCtx.fillText('OPTICAL REGIME', tblX + 305, tblY + 12);
-            masterCtx.fillText('SPEARMAN ρ', tblX + 535, tblY + 12);
-            masterCtx.fillText('EDGE F1', tblX + 655, tblY + 12);
+            masterCtx.fillText('ID   SPECIMEN', tblX + 10, tblY + 12);
+            masterCtx.fillText('REGIME / ROI', tblX + 262, tblY + 12);
+            masterCtx.fillText('SPEARMAN ρ', tblX + 476, tblY + 12);
+            masterCtx.fillText('SOBEL F1', tblX + 574, tblY + 12);
+            masterCtx.fillText('MAE', tblX + 664, tblY + 12);
 
             BENCHMARK_SUMMARY_ROWS.forEach((row, idx) => {
-              const ry = tblY + 26 + idx * 32;
+              const ry = tblY + 26 + idx * 35;
               masterCtx.fillStyle = row.isFailure
                 ? 'rgba(244, 63, 94, 0.11)'
                 : idx % 2 === 0
                   ? 'rgba(255, 255, 255, 0.025)'
                   : 'transparent';
-              masterCtx.fillRect(tblX, ry, tblW, 28);
+              masterCtx.fillRect(tblX, ry, tblW, 30);
 
               if (row.isFailure) {
                 masterCtx.strokeStyle = 'rgba(244, 63, 94, 0.35)';
-                masterCtx.strokeRect(tblX + 0.5, ry + 0.5, tblW - 1, 27);
+                masterCtx.strokeRect(tblX + 0.5, ry + 0.5, tblW - 1, 29);
               }
 
-              masterCtx.font = '500 11.5px "JetBrains Mono", monospace';
+              masterCtx.font = '500 11px "JetBrains Mono", monospace';
               masterCtx.fillStyle = row.isFailure ? '#F43F5E' : '#ECEFF4';
-              masterCtx.fillText(`${row.id}  ${row.scene}`, tblX + 10, ry + 14.5);
+              masterCtx.fillText(`${row.id}  ${row.scene}`, tblX + 10, ry + 15);
 
               masterCtx.fillStyle = row.isFailure ? '#FDA4AF' : '#8A91A0';
-              masterCtx.fillText(row.regime, tblX + 305, ry + 14.5);
+              masterCtx.fillText(row.regime, tblX + 262, ry + 15);
 
-              masterCtx.font = '600 12px "JetBrains Mono", monospace';
-              masterCtx.fillStyle = row.isFailure ? '#F43F5E' : '#10B981';
-              masterCtx.fillText(row.rho, tblX + 555, ry + 14.5);
+              masterCtx.font = '600 11.5px "JetBrains Mono", monospace';
+              masterCtx.fillStyle = row.isFailure
+                ? '#F43F5E'
+                : row.rho.startsWith('-')
+                  ? '#F59E0B'
+                  : '#10B981';
+              masterCtx.fillText(row.rho, tblX + 486, ry + 15);
 
               masterCtx.fillStyle = row.isFailure ? '#F43F5E' : '#B8C0CC';
-              masterCtx.fillText(row.edgeF1, tblX + 668, ry + 14.5);
+              masterCtx.fillText(row.edgeF1, tblX + 580, ry + 15);
+
+              masterCtx.fillStyle = '#D8DEE9';
+              masterCtx.fillText(row.mae, tblX + 662, ry + 15);
             });
 
             // Section 2: Honest Failure Case #1 Deep-Dive + Live Expected vs Hallucinated Profile
             const failBoxX = cardX + 26;
-            const failBoxY = cardY + 404;
+            const failBoxY = cardY + 388;
             const failBoxW = cardW - 52;
-            const failBoxH = cardH - 426;
+            const failBoxH = cardH - 410;
             drawMachinedPanel(
               masterCtx,
               failBoxX,
@@ -1703,7 +1710,7 @@ export const PromoVideoDirector: React.FC<PromoVideoDirectorProps> = ({
             masterCtx.font = '600 10.5px "JetBrains Mono", monospace';
             masterCtx.fillStyle = '#F43F5E';
             masterCtx.fillText(
-              'HONEST FAILURE CASE #1 · SPECULAR MIRROR & GLASS REFLECTIONS',
+              'HONEST FAILURE CASE F01 · SPECULAR MIRROR & FRESNEL REFLECTIONS (ρ = 0.1457)',
               failBoxX + 20,
               failBoxY + 24
             );
@@ -1711,7 +1718,7 @@ export const PromoVideoDirector: React.FC<PromoVideoDirectorProps> = ({
             masterCtx.font = '600 17px "Space Grotesk", sans-serif';
             masterCtx.fillStyle = '#ECEFF4';
             masterCtx.fillText(
-              'Why monocular depth hallucinates virtual depth behind reflective surfaces',
+              'Why monocular depth carves a 0.3667 virtual cavity inside a flat mirror',
               failBoxX + 20,
               failBoxY + 50
             );
@@ -1724,7 +1731,7 @@ export const PromoVideoDirector: React.FC<PromoVideoDirectorProps> = ({
               failBoxY + 76
             );
             masterCtx.fillText(
-              'mirror plane. Without stereo or polarization cues, ViT-S treats reflected ridges as a recessed canyon.',
+              'mirror plane (85,092 ROI px). ViT-S hallucinates a 0.3667 alpine cavity (0.1742 drop below coping).',
               failBoxX + 20,
               failBoxY + 96
             );
@@ -1762,7 +1769,7 @@ export const PromoVideoDirector: React.FC<PromoVideoDirectorProps> = ({
             masterCtx.font = '500 10px "JetBrains Mono", monospace';
             masterCtx.fillStyle = '#10B981';
             masterCtx.fillText(
-              'EXPECTED PHYSICAL MIRROR PLANE (TRUE ΔZ = 0.000)',
+              'EXPECTED PHYSICAL MIRROR PLANE (TRUE ΔZ_mirror = 0.0000)',
               fpX + 14,
               flatY - 10
             );
@@ -1784,9 +1791,9 @@ export const PromoVideoDirector: React.FC<PromoVideoDirectorProps> = ({
 
               masterCtx.fillStyle = '#F43F5E';
               masterCtx.fillText(
-                `OBSERVED DEPTH ANYTHING V2 HALLUCINATION (VIRTUAL ΔZ = ${failProfile.deltaNorm.toFixed(
-                  3
-                )})`,
+                `LIVE TRANSECT ΔZ = ${failProfile.deltaNorm.toFixed(
+                  4
+                )} (BENCHMARK MIRROR ROI ΔZ_virt = 0.3667)`,
                 fpX + 14,
                 fpY + fpH - 12
               );
@@ -1832,7 +1839,7 @@ export const PromoVideoDirector: React.FC<PromoVideoDirectorProps> = ({
               'ONNX WEBGPU FP32 + WASM Q8',
               '4 GLSL MODES + RAY SHADOWS',
               'A->B METROLOGY & .STL EXPORT',
-              '15-SCENE EVAL & FAILURE LAB',
+              '5-SPECIMEN Z_TRUE BENCHMARK',
             ];
 
             pillars.forEach((p, idx) => {
