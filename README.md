@@ -1,5 +1,8 @@
 # StrataLens — WebGPU AI Spatial Laboratory
 
+> - **Live Production URL:** [https://gemini-code-1786713661212.vercel.app](https://gemini-code-1786713661212.vercel.app) *(Zero-cookie public access · 100% client-side WebGPU / WASM)*
+> - **75s Interactive Auto-Demo URL:** [https://gemini-code-1786713661212.vercel.app/?autodemo=1](https://gemini-code-1786713661212.vercel.app/?autodemo=1) *(Hands-free 5-act spatial choreography & live failure-case inspection)*
+
 **StrataLens** turns any 2D photograph—geological outcrop, planetary satellite imagery, architectural masonry, or industrial inspection capture—into a measurable, relightable 3D spatial laboratory running **100% client-side in the browser with WebGPU and zero backend servers or API keys**.
 
 Built for **AI OpenBuild**, StrataLens pairs real in-browser monocular depth estimation (`onnx-community/depth-anything-v2-small` via `@huggingface/transformers` v3) with a custom multi-mode GLSL heightfield shader engine, ray-marched raking-light self-shadowing, a `120x120` polar sun-dial controller, bilinearly interpolated `A -> B` topographic transect metrology, watertight surface `.STL` mesh export, an interactive 15-scene quantitative benchmark & honest failure-case laboratory, and a built-in 1-click `1080p60` cinema promo video exporter.
@@ -118,7 +121,10 @@ npm run preview
 
 ## Deploying to Vercel
 
-StrataLens is a 100% static single-page application requiring zero server functions, zero environment variables, and zero API keys. `vercel.json` pre-configures SPA rewrites to `/index.html` and immutable caching headers for `/specimens/*` and `/assets/*`:
+StrataLens is a 100% static single-page application requiring zero server functions, zero environment variables, and zero API keys. `vercel.json` pre-configures SPA rewrites to `/index.html`, skips server-only `onnxruntime-node` CUDA binary downloads during Linux `npm install`, and sets immutable caching headers for `/specimens/*` and `/assets/*`.
+
+- **Verified Live Deployment:** [https://gemini-code-1786713661212.vercel.app](https://gemini-code-1786713661212.vercel.app)
+- **75s Auto-Demo:** [https://gemini-code-1786713661212.vercel.app/?autodemo=1](https://gemini-code-1786713661212.vercel.app/?autodemo=1)
 
 ```bash
 npx vercel --prod

@@ -1,6 +1,9 @@
 # StrataLens — WebGPU AI Spatial Laboratory
 
 > **Tagline:** Turn any 2D geological, planetary, architectural, or inspection photograph into a measurable, relightable 3D spatial laboratory—running 100% client-side in the browser via WebGPU and `Depth Anything V2` with zero servers and zero API keys.
+>
+> - **Live Production URL:** [https://gemini-code-1786713661212.vercel.app](https://gemini-code-1786713661212.vercel.app) *(Zero-cookie public access · 100% client-side WebGPU / WASM)*
+> - **75s Interactive Auto-Demo URL:** [https://gemini-code-1786713661212.vercel.app/?autodemo=1](https://gemini-code-1786713661212.vercel.app/?autodemo=1) *(Hands-free 5-act spatial choreography & live failure-case inspection)*
 
 ---
 
@@ -127,7 +130,7 @@ Rather than hiding model failures in static screenshots, StrataLens ships **two 
 
 ## 7. Quick Judge Verification & Reproduction Guide
 
-1. **Interactive Live Lab:** Open the deployed Vercel app (or run `npm install && node scripts/generate-specimens.mjs && npm run dev`). Observe the hardware pill negotiate `ONNX WebGPU · fp32` (or `WASM · q8`), sweep the `120x120` **Polar Sun-Dial** at low `15°` raking angles, cycle all **4 GLSL Shader Modes**, drag the **`A -> B` Transect Pins**, and export a binary **`.STL`** mesh.
-2. **Hands-Free 75s Automated Choreography:** Append `?autodemo=1` to the URL (or click **`Auto-Demo`** in the top header) to watch the automated 5-act demonstration including live failure-case switching.
+1. **Interactive Live Lab:** Open [https://gemini-code-1786713661212.vercel.app](https://gemini-code-1786713661212.vercel.app) (or run `npm install && node scripts/generate-specimens.mjs && npm run dev`). Observe the hardware pill negotiate `ONNX WebGPU · fp32` (or `WASM · q8`), sweep the `120x120` **Polar Sun-Dial** at low `15°` raking angles, cycle all **4 GLSL Shader Modes**, drag the **`A -> B` Transect Pins**, and export a binary **`.STL`** mesh.
+2. **Hands-Free 75s Automated Choreography:** Open [https://gemini-code-1786713661212.vercel.app/?autodemo=1](https://gemini-code-1786713661212.vercel.app/?autodemo=1) (or click **`Auto-Demo`** in the top header) to watch the automated 5-act demonstration including live failure-case switching.
 3. **Interactive Failure-Case Verification:** Click **`Evaluation & Failure Cases`** in the header to inspect the 15-scene benchmark table and click **`Load Live in 3D Spatial Lab`** on *Specular Mirror Reflection* or *Escher / Isometric Linework*.
 4. **1-Click `1080p60` Promo Video Export:** Click **`Export 75s Promo Video`** in the top header to pre-warm `Depth Anything V2`, composite a `1920x1080` @ `60 FPS` master cinema stream with procedural Web Audio analog synth accompaniment, and download `StrataLens_AI_OpenBuild_1080p.mp4` (or `.webm`).
